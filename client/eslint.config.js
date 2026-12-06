@@ -7,19 +7,10 @@ import { defineConfig, globalIgnores } from 'eslint/config'
 export default defineConfig([
   globalIgnores(['dist']),
 
-  // D-024: ESLint covers the React app and nothing else.
+  // ESLint covers the React app and nothing else.
   //
-  // PR #26 linted '**\/*.{js,jsx}' across all of client/, which pulled in the
-  // Evaluation I prototype under js/ and pages/. That code is not written to be
-  // linted: its scripts depend on load-order globals defined in other files, so it
-  // legitimately produces no-undef and no-unused-vars. The result was 53 errors
-  // that had nothing to do with the app, which is how a real error gets missed.
-  //
-  // Scoping by 'files' rather than excluding by ignore-glob is deliberate. Both js/
-  // and pages/ exist twice over - js/ vs src/js does not, but pages/ and
-  // src/pages/ do - so any glob meant to catch client/pages/ risks also swallowing
-  // src/pages/, which is ours and must stay linted. Naming what we lint instead of
-  // what we skip cannot make that mistake.
+  // Scope by `files` rather than an ignore-glob: naming what we lint cannot
+  // accidentally swallow a live folder the way an exclusion pattern can.
   {
     files: ['src/**/*.{js,jsx}'],
     extends: [

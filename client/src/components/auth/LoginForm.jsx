@@ -18,6 +18,8 @@ export default function LoginForm() {
     return null;
   };
 
+  // `e` is React's SyntheticEvent (SyntheticBaseEvent internally in older
+  // React). It wraps e.nativeEvent, giving the same behaviour in every browser.
   const handleSubmit = async (e) => {
     e.preventDefault();
     setError(null);

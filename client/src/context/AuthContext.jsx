@@ -1,5 +1,5 @@
 import { createContext, useContext, useEffect, useState } from "react";
-import api from "../api/p1Api";
+import api from "../api/client";
 import { TOKEN_KEY, USER_KEY, setAuthToken } from "../api/token";
 
 const AuthContext = createContext();
@@ -39,7 +39,7 @@ export function AuthProvider({ children }) {
     setError(null);
     try {
       const res = await api.post("/auth/login", { email, password });
-      const { user, token: newToken } = res.data.data;
+      const { user, token: newToken } = res;
       setCurrentUser(user);
       setTokenState(newToken);
       localStorage.setItem(USER_KEY, JSON.stringify(user));
@@ -60,7 +60,7 @@ export function AuthProvider({ children }) {
     setError(null);
     try {
       const res = await api.post("/auth/register", { name, email, password });
-      return { success: true, user: res.data.data.user };
+      return { success: true, user: res.user };
     } catch (err) {
       const message = getRequestErrorMessage(err, "Registration failed.");
       setError(message);

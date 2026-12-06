@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import { useParams, Link } from "react-router-dom";
-import api from "../api/p1Api";
+import api from "../api/client";
 import { useAuth } from "../context/AuthContext";
 
 function getInitials(name = "") {
@@ -40,11 +40,11 @@ export default function TeamDetails() {
       try {
         const res = await api.get(`/teams/${id}`);
         if (!active) return;
-        applyTeam(res.data.data.team);
+        applyTeam(res.team);
 
         try {
           const usersRes = await api.get("/users");
-          if (active) setUsers(usersRes.data.data.users || []);
+          if (active) setUsers(usersRes.users || []);
         } catch {
           if (active) setUsers([]);
         }
@@ -101,7 +101,7 @@ export default function TeamDetails() {
         description: description.trim(),
         members: selectedMembers,
       });
-      applyTeam(res.data.data.team);
+      applyTeam(res.team);
       setSuccess("Team updated.");
     } catch (err) {
       setError(err.response?.data?.message || "Failed to update team.");

@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
-import api from "../api/p1Api";
+import api from "../api/client";
 import { useAuth } from "../context/AuthContext";
 import { Link } from "react-router-dom";
 
@@ -35,8 +35,8 @@ export default function Teams() {
           api.get("/users"),
         ]);
         if (!active) return;
-        setTeams(teamsRes.data.data.teams || []);
-        setUsers(usersRes.data.data.users || []);
+        setTeams(teamsRes.teams || []);
+        setUsers(usersRes.users || []);
       } catch (err) {
         if (active) {
           setError(
@@ -89,7 +89,7 @@ export default function Teams() {
         description: description.trim(),
         ...(selectedMembers.length ? { members: selectedMembers } : {}),
       });
-      setTeams((prev) => [...prev, res.data.data.team]);
+      setTeams((prev) => [...prev, res.team]);
       setName("");
       setDescription("");
       setSelectedMembers([]);

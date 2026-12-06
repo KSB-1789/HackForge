@@ -1,8 +1,8 @@
-// Single source of truth for the JWT used by every axios instance.
+// Single source of truth for the JWT used by the shared axios instance.
 //
-// P1's client (api/p1Api.js) and P2's client (api/client.js) are separate
-// instances because they treat responses differently, but they must send the
-// same token. Both attach it from here, and AuthContext writes it here.
+// api/client.js attaches this token to every request, and AuthContext writes
+// it here on login/logout. Keeping it in one module means every request from
+// every feature sends the same token.
 
 export const TOKEN_KEY = "hackforge_token";
 export const USER_KEY = "hackforge_user";

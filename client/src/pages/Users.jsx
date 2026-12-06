@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import api from "../api/p1Api";
+import api from "../api/client";
 import { useAuth } from "../context/AuthContext";
 import { Link } from "react-router-dom";
 
@@ -24,7 +24,7 @@ export default function Users() {
       setError(null);
       try {
         const res = await api.get("/users");
-        if (active) setUsers(res.data.data.users || []);
+        if (active) setUsers(res.users || []);
       } catch (err) {
         if (active) {
           setError(

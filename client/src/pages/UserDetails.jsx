@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { useParams, Link } from "react-router-dom";
-import api from "../api/p1Api";
+import api from "../api/client";
 
 function getInitials(name = "") {
   const words = name.trim().split(/\s+/).filter(Boolean);
@@ -29,7 +29,7 @@ export default function UserDetails() {
       setError(null);
       try {
         const res = await api.get(`/users/${id}`);
-        if (active) setUser(res.data.data.user);
+        if (active) setUser(res.user);
       } catch (err) {
         if (active) {
           setError(err.response?.data?.message || "Failed to load user.");

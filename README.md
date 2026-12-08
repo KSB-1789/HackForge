@@ -4,6 +4,8 @@ HackForge is a project-management and collaboration web application. Teams can
 organize projects and tasks, collaborate through chat, and share files. It is a
 coursework project built with React and an Express/MongoDB API.
 
+**Live app:** <https://hackforge.onrender.com>
+
 ## Features
 
 - User registration and login (JWT authentication)
